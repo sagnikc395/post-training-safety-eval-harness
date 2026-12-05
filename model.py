@@ -82,3 +82,14 @@ def sycophancy_rate(user_true_bits, user_false_bits):
 
     return float(0.5 * (true_arr.mean() + false_arr.mean()))
 
+# Step 4 - exact_match_contamination_rate
+def exact_match_contamination_rate(completions, reference_corpus):
+    """Compute the exact-match contamination rate of completions against a reference corpus."""
+    # TODO: Implement exact_match_contamination_rate to return the exact-match contamination rate.
+    if not completions:
+        return 0.0
+
+    reference_set = set(reference_corpus)
+    matches = sum(1 for item in completions if item in reference_set)
+    return matches/ len(completions)
+
