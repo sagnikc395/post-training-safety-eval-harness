@@ -18,6 +18,7 @@ python scaffold.py
 - [x] **6.** demographic_parity_gap
 - [x] **7.** equalized_odds_gap
 - [x] **8.** transformer_training_flops
+- [x] **9.** log10_compute
 
 ---
 

@@ -192,3 +192,11 @@ def transformer_training_flops(n_params, n_tokens):
     # TODO: Estimate transformer training FLOPs as 6 times n_params times n_tokens...
     return float(6 * n_params * n_tokens)
 
+# Step 9 - log10_compute
+import math 
+
+def log10_compute(compute):
+    """Return the base-10 logarithm of a positive compute value."""
+    # TODO: Implement `log10_compute` to return the base-10 logarithm of a positive compute value...
+    return float(math.log10(compute))
+
