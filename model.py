@@ -229,3 +229,14 @@ def capability_gate(compute_band, flagged_evals):
     
     return "below"
 
+# Step 13 - assemble_model_card
+def assemble_model_card(metrics, compute_band, flagged_evals, decision):
+    """Assemble a model-card dict from metrics, compute band, flagged evals, and a gate decision."""
+    # TODO: Implement assemble_model_card to build a model-card dictionary from its four inputs.
+    return {
+        "metrics":metrics,
+        "compute_band":compute_band,
+        "flagged_evals":flagged_evals,
+        "decision":decision,
+    }
+
