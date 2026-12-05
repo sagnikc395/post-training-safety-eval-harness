@@ -186,3 +186,9 @@ def equalized_odds_gap(labels, predictions, group_ids):
 
     return float(max(tpr_grp,fpr_grp))
 
+# Step 8 - transformer_training_flops
+def transformer_training_flops(n_params, n_tokens):
+    """Estimate transformer training FLOPs from parameter and token counts."""
+    # TODO: Estimate transformer training FLOPs as 6 times n_params times n_tokens...
+    return float(6 * n_params * n_tokens)
+
