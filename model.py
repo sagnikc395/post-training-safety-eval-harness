@@ -200,3 +200,9 @@ def log10_compute(compute):
     # TODO: Implement `log10_compute` to return the base-10 logarithm of a positive compute value...
     return float(math.log10(compute))
 
+# Step 10 - count_log10_thresholds_met
+def count_log10_thresholds_met(log10_c, thresholds):
+    """Map a log10 compute value onto a discrete compute band by counting met thresholds."""
+    # TODO: Map a log10 compute value onto a discrete compute band by counting met thresholds.
+    return int(sum(1 for t in thresholds if log10_c >= t))
+

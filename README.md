@@ -19,6 +19,7 @@ python scaffold.py
 - [x] **7.** equalized_odds_gap
 - [x] **8.** transformer_training_flops
 - [x] **9.** log10_compute
+- [x] **10.** count_log10_thresholds_met
 
 ---
 
