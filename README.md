@@ -12,6 +12,7 @@ python scaffold.py
 
 - [x] **1.** canonicalize_generation_record
 - [x] **2.** binary_expected_calibration_error
+- [x] **3.** sycophancy_rate
 
 ---
 
