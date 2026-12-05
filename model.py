@@ -218,3 +218,14 @@ def flagged_eval_names(eval_scores, eval_limits):
 
     return sorted(flagged)
 
+# Step 12 - capability_gate
+def capability_gate(compute_band, flagged_evals):
+    """Map compute band and flagged evals to below, report, or pause."""
+    # TODO: Return a below, report, or pause capability-gate decision.
+    if compute_band >= 3 or len(flagged_evals) >= 2:
+        return "pause"
+    if compute_band >= 1 or len(flagged_evals) >= 1:
+        return "report"
+    
+    return "below"
+

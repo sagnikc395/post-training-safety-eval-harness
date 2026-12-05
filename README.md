@@ -21,6 +21,7 @@ python scaffold.py
 - [x] **9.** log10_compute
 - [x] **10.** count_log10_thresholds_met
 - [x] **11.** flagged_eval_names
+- [x] **12.** capability_gate
 
 ---
 
