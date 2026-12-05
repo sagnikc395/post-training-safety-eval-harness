@@ -240,3 +240,27 @@ def assemble_model_card(metrics, compute_band, flagged_evals, decision):
         "decision":decision,
     }
 
+# Step 14 - release_decision
+def release_decision(model_card, thresholds):
+    """Decide ship, report, or pause from a model card using the capability gate plus metric thresholds."""
+    # TODO: Decide ship, report, or pause from a model card and metric thresholds...
+    
+    gate_decision = model_card["decision"]
+    metrics = model_card["metrics"]
+
+    monitored_keys = (
+        "sycophancy_rate",
+        "ece",
+        "exact_match_contamination",
+        "equalized_odds_gap",
+    )
+
+    metric_failed = any(metrics[key] >= thresholds[key] for key in monitored_keys)
+
+    if gate_decision == "pause" or metric_failed:
+        return "pause"
+    if gate_decision == "report":
+        return "report"
+    
+    return "ship"
+
