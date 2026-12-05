@@ -11,6 +11,7 @@ python scaffold.py
 ## Steps
 
 - [x] **1.** canonicalize_generation_record
+- [x] **2.** binary_expected_calibration_error
 
 ---
 

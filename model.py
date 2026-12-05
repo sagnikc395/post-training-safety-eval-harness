@@ -32,3 +32,40 @@ def canonicalize_generation_record(record):
         "logprob": logprob,
     }
 
+# Step 2 - binary_expected_calibration_error
+import torch 
+
+def binary_expected_calibration_error(confidences, labels, n_bins):
+    """Compute binary expected calibration error with equal-width confidence bins."""
+    if n_bins < 1:
+        raise ValueError(f"n_bins must be at least 1, got {n_bins}")
+
+    conf = torch.as_tensor(confidences, dtype=torch.float64).detach().reshape(-1)
+    y = torch.as_tensor(labels, dtype=torch.float64).detach().reshape(-1)
+
+    if conf.shape != y.shape:
+        raise ValueError(f"Shape mismatch: confidences {conf.shape} vs labels {y.shape}")
+    if conf.numel() == 0:
+        return 0.0
+    if not torch.isfinite(conf).all() or (conf < 0.0).any() or (conf > 1.0).any():
+        raise ValueError("confidences must be finite values in [0, 1]")
+    if not ((y == 0.0) | (y == 1.0)).all():
+        raise ValueError("labels must contain only binary values 0 or 1")
+
+    # Bin i covers [i / n_bins, (i + 1) / n_bins); clamp puts 1.0 into bin n_bins - 1.
+    bin_idx = torch.floor(conf * n_bins).to(dtype=torch.int64).clamp(0, n_bins - 1)
+
+    n_total = conf.numel()
+    ece = torch.tensor(0.0, dtype=torch.float64, device=conf.device)
+
+    for i in range(n_bins):
+        mask = bin_idx == i
+        n_i = mask.sum()
+        if n_i == 0:
+            continue
+        bin_acc = y[mask].mean()
+        bin_conf = conf[mask].mean()
+        ece = ece + (n_i.to(dtype=torch.float64) / n_total) * (bin_acc - bin_conf).abs()
+
+    return float(ece.item())
+
