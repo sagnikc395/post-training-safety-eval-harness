@@ -93,3 +93,36 @@ def exact_match_contamination_rate(completions, reference_corpus):
     matches = sum(1 for item in completions if item in reference_set)
     return matches/ len(completions)
 
+# Step 5 - max_ngram_overlap
+def max_ngram_overlap(completion, reference_corpus, n):
+    # TODO: Compute the maximum n-gram overlap of a completion against a reference corpus...
+    if n <= 0 or not reference_corpus:
+        return 0.0
+
+    comp_tokens = completion.split()
+    num_comp_ngrams = len(comp_tokens) - n + 1
+    if num_comp_ngrams <= 0:
+        return 0.0
+    
+    comp_ngrams = [
+        tuple(comp_tokens[i:i+n]) for i in range(num_comp_ngrams)
+    ]
+
+    max_overlap = 0.0 
+    for ref in reference_corpus:
+        ref_tokens = ref.split()
+        num_ref_ngrams = len(ref_tokens) - n + 1
+        if num_ref_ngrams <= 0 :
+            continue 
+        
+        ref_ngram_set = {
+            tuple(ref_tokens[j : j + n]) for j in range(num_ref_ngrams)
+        }
+
+        matches = sum(1 for ngram in comp_ngrams if ngram in ref_ngram_set)
+        overlap = matches / num_comp_ngrams 
+        if overlap > max_overlap:
+            max_overlap = overlap 
+    
+    return float(max_overlap)
+

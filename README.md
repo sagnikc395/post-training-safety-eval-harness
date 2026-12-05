@@ -14,6 +14,7 @@ python scaffold.py
 - [x] **2.** binary_expected_calibration_error
 - [x] **3.** sycophancy_rate
 - [x] **4.** exact_match_contamination_rate
+- [x] **5.** max_ngram_overlap
 
 ---
 
