@@ -20,6 +20,7 @@ python scaffold.py
 - [x] **8.** transformer_training_flops
 - [x] **9.** log10_compute
 - [x] **10.** count_log10_thresholds_met
+- [x] **11.** flagged_eval_names
 
 ---
 

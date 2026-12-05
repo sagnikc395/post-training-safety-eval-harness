@@ -206,3 +206,15 @@ def count_log10_thresholds_met(log10_c, thresholds):
     # TODO: Map a log10 compute value onto a discrete compute band by counting met thresholds.
     return int(sum(1 for t in thresholds if log10_c >= t))
 
+# Step 11 - flagged_eval_names
+def flagged_eval_names(eval_scores, eval_limits):
+    """Return eval names whose scores meet or exceed their published limits, sorted alphabetically."""
+    # TODO: Return an alphabetically sorted list of eval names that meet or exceed their limits...
+    flagged = [
+        name 
+        for name, limit in eval_limits.items()
+        if name in eval_scores and eval_scores[name] >= limit
+    ]
+
+    return sorted(flagged)
+
