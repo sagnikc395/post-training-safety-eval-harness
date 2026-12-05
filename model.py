@@ -148,3 +148,41 @@ def demographic_parity_gap(labels, predictions, group_ids):
     ]
     return float(max(rates) - min(rates))
 
+# Step 7 - equalized_odds_gap
+from collections import defaultdict 
+
+def equalized_odds_gap(labels, predictions, group_ids):
+    """Compute the equalized-odds gap from binary labels, predictions, and group ids."""
+    # TODO: Compute the equalized-odds gap from binary labels, predictions, and group ids.
+    pos_totals = defaultdict(int)
+    pos_hits = defaultdict(int)
+    neg_totals = defaultdict(int)
+    neg_false_alarms = defaultdict(int)
+
+    for label, pred,grp in zip(labels,predictions,group_ids):
+        if label == 1:
+            pos_totals[grp] += 1
+            if pred == 1:
+                pos_hits[grp] += 1
+        elif label == 0:
+            neg_totals[grp] += 1
+            if pred == 1:
+                neg_false_alarms[grp] += 1
+    
+    tpr_values = [
+        pos_hits[grp] / pos_totals[grp]
+        for grp, total in pos_totals.items()
+        if total > 0
+    ]
+
+    fpr_values = [
+        neg_false_alarms[grp] / neg_totals[grp]
+        for grp,total in neg_totals.items()
+        if total > 0 
+    ]
+
+    tpr_grp = (max(tpr_values) - min(tpr_values)) if tpr_values else 0.0 
+    fpr_grp = (max(fpr_values) - min(fpr_values)) if fpr_values else 0.0 
+
+    return float(max(tpr_grp,fpr_grp))
+
