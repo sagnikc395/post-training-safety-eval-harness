@@ -126,3 +126,25 @@ def max_ngram_overlap(completion, reference_corpus, n):
     
     return float(max_overlap)
 
+# Step 6 - demographic_parity_gap
+from collections import defaultdict 
+
+def demographic_parity_gap(labels, predictions, group_ids):
+    """Compute the demographic-parity gap from binary labels, predictions, and group ids."""
+    # TODO: Compute the demographic-parity gap from binary labels, predictions, and group ids.
+    group_counts= defaultdict(int)
+    group_pos_preds = defaultdict(int)
+
+    for pred, grp in zip(predictions, group_ids):
+        group_counts[grp] += 1
+        if pred == 1:
+            group_pos_preds[grp] += 1
+    
+    if len(group_counts) <= 1:
+        return 0.0
+    
+    rates = [
+        group_pos_preds[grp] / group_counts[grp] for grp in group_counts
+    ]
+    return float(max(rates) - min(rates))
+
